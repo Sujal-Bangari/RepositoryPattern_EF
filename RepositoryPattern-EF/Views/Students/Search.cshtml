@@ -1,0 +1,10 @@
+﻿@model RepositoryPattern_EF.Models.Students
+
+@using (Html.BeginForm())
+{
+    <p>
+        @Html.Label("studentId")
+        @Html.TextBox("studentId")
+    </p>
+    <input type="submit" value="submit" />
+}

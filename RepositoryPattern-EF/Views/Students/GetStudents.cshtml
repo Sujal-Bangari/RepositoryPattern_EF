@@ -1,0 +1,29 @@
+﻿@using System.Collections.Generic
+@model IEnumerable<RepositoryPattern_EF.Models.Students>
+@Html.Partial("_header","Pune")
+
+<table>
+    <thead>
+        <tr>
+            <th>Id</th>
+            <th>Name</th>
+            <th>Age</th>
+            <th>Email</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach(var s in Model)
+            {
+                <tr>
+                    <td>@s.studentId</td>
+                    <td>@s.name</td>
+                    <td>@s.age</td>
+                    <td>@s.email</td>
+                    <td>@Html.ActionLink("Edit", "UpdateStudent", new {id=s.studentId}) </td>
+                </tr>
+            }
+    </tbody>
+</table>
+<p>
+    @Html.ActionLink("Get Student Info", "GetStudentDetails") | @Html.ActionLink("Add new Student", "AddStudent") | @Html.ActionLink("Delete", "DeleteStudent")
+</p>
